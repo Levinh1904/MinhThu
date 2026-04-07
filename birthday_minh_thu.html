@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Minh Thư 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #1a0a0f;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle linear infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Floating petals */
+  .petal-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -30px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: 0.85; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(80px); opacity: 0; }
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    top: -10px;
+    animation: confettiFall linear infinite;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(1080deg); opacity: 0; }
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center top, rgba(180,40,80,0.25) 0%, rgba(26,10,15,0) 70%);
+  }
+
+  .ribbon {
+    font-size: 13px; letter-spacing: 5px; text-transform: uppercase;
+    color: #e8a0b0;
+    margin-bottom: 16px;
+    animation: fadeInDown 1s ease;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 96px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #f9c6d0, #e8607a, #f2a0b2, #fff5f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    animation: fadeInUp 1.2s ease;
+    margin-bottom: 12px;
+  }
+
+  .name-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-style: italic;
+    font-weight: 400;
+    color: #f7c5d0;
+    animation: fadeInUp 1.5s ease;
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(to right, transparent, #e8607a, transparent);
+    margin: 0 auto 32px;
+    animation: expandWidth 1.8s ease;
+  }
+  @keyframes expandWidth {
+    from { width: 0; } to { width: 120px; }
+  }
+
+  .message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: #f0b8c8;
+    max-width: 620px;
+    line-height: 1.8;
+    animation: fadeInUp 2s ease;
+  }
+
+  .hearts-row {
+    margin: 32px 0;
+    font-size: 28px;
+    animation: heartBeat 1.5s ease infinite;
+    letter-spacing: 12px;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .scroll-hint {
+    margin-top: 50px;
+    font-size: 12px; letter-spacing: 3px;
+    color: #c07080; text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Section */
+  .section {
+    position: relative; z-index: 10;
+    padding: 80px 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    text-align: center;
+    color: #f7c5d0;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: #c07080;
+    font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  /* Gallery - nhiều ảnh thật + hover đẹp */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .gallery-card {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/5;
+    background: #2a0f1a;
+    border: 1px solid rgba(232,96,122,0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+  .gallery-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 30px 60px rgba(232,96,122,0.35);
+  }
+
+  .gallery-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-card:hover img { transform: scale(1.1); }
+
+  .gallery-card .overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px 18px 18px;
+    background: linear-gradient(to top, rgba(26,10,15,0.92), transparent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #f7c5d0;
+    font-size: 15px;
+    line-height: 1.5;
+    transform: translateY(10px);
+    transition: transform 0.4s ease;
+  }
+  .gallery-card:hover .overlay { transform: translateY(0); }
+
+  /* Wishes */
+  .wishes-bg {
+    background: linear-gradient(180deg, transparent, rgba(180,40,80,0.08), transparent);
+  }
+
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .wish-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,96,122,0.25);
+    border-radius: 22px;
+    padding: 36px 26px;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  .wish-card:hover {
+    background: rgba(232,96,122,0.08);
+    transform: translateY(-6px);
+    border-color: #e8607a;
+  }
+
+  .wish-icon { font-size: 42px; margin-bottom: 18px; display: block; }
+
+  .wish-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px; font-weight: 700;
+    color: #f7c5d0;
+    margin-bottom: 14px;
+  }
+
+  .wish-text {
+    color: #d09090;
+    font-size: 14.5px; line-height: 1.8;
+  }
+
+  /* Letter */
+  .letter-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(232,96,122,0.25);
+    border-radius: 26px;
+    padding: 64px 52px;
+    position: relative;
+  }
+  .letter-wrap::before {
+    content: '"';
+    position: absolute; top: 24px; left: 38px;
+    font-family: 'Playfair Display', serif;
+    font-size: 130px; color: rgba(232,96,122,0.12);
+    line-height: 1;
+  }
+
+  .letter-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.6vw, 21px);
+    line-height: 1.95;
+    color: #f0c0c8;
+    position: relative; z-index: 1;
+  }
+
+  .letter-sign {
+    margin-top: 48px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #e8607a;
+    font-size: 23px;
+  }
+
+  /* Cake & Final */
+  .cake-section {
+    text-align: center;
+    padding: 70px 20px 110px;
+    position: relative; z-index: 10;
+  }
+
+  .cake-emoji {
+    font-size: 110px;
+    display: block;
+    animation: cakePop 2s ease infinite;
+    filter: drop-shadow(0 0 35px rgba(255,180,100,0.7));
+  }
+  @keyframes cakePop {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.08) translateY(-8px); }
+  }
+
+  .final-msg {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4.5vw, 42px);
+    color: #f7c5d0;
+    margin-top: 36px;
+    margin-bottom: 18px;
+  }
+
+  .final-sub {
+    color: #c07080;
+    font-size: 15.5px; letter-spacing: 2px;
+  }
+
+  /* Fireworks */
+  canvas#fireworks {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+
+  .firework-btn {
+    display: inline-block;
+    margin-top: 42px;
+    padding: 18px 46px;
+    background: linear-gradient(135deg, #e8607a, #c04060);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-style: italic;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 35px rgba(232,96,122,0.45);
+  }
+  .firework-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(232,96,122,0.6);
+  }
+
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 640px) {
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .letter-wrap { padding: 48px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Falling petals -->
+<div class="petal-container" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="ribbon">✦ Một ngày thật đặc biệt ✦</p>
+  <h1 class="main-title">Happy Birthday</h1>
+  <h2 class="name-title">Minh Thư 🌸</h2>
+  <div class="divider"></div>
+  <p class="message">Hôm nay là ngày của em — ngày mà cả thế giới trở nên đẹp hơn vì có em xuất hiện trong cuộc đời anh.</p>
+  <div class="hearts-row">🌸 💕 🌸 💕 🌸</div>
+  <p class="scroll-hint">✦ cuộn xuống để xem kỷ niệm của chúng ta ✦</p>
+</section>
+
+<!-- GALLERY - nhiều ảnh thật -->
+<section class="section">
+  <p class="section-sub">✦ khoảnh khắc yêu thương ✦</p>
+  <h2 class="section-title">Những Hình Ảnh Đẹp Nhất Của Em</h2>
+
+  <div class="gallery">
+    <div class="gallery-card">
+      <img src="Anh1.png" alt="Kỷ niệm 1">
+      <div class="overlay">Nụ cười của em làm anh tan chảy mỗi ngày 💕</div>
+    </div>
+    <div class="gallery-card">
+      <img src="Anh2.png" alt="Kỷ niệm 3">
+      <div class="overlay">Đôi mắt em chứa cả bầu trời riêng 🌸</div>
+    </div>
+    <div class="gallery-card">
+      <img src="Anh3.png" alt="Kỷ niệm 4">
+      <div class="overlay">Em là ánh sáng ấm áp nhất của anh ✨</div>
+    </div>
+    <div class="gallery-card">
+      <img src="Anh4.png" alt="Kỷ niệm 6">
+      <div class="overlay">Anh ôm em thật chặt và không muốn buông 💖</div>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section class="section wishes-bg">
+  <p class="section-sub">✦ từ trái tim anh ✦</p>
+  <h2 class="section-title">Những Lời Chúc Dành Riêng Cho Em</h2>
+
+  <div class="wishes-grid">
+    <div class="wish-card">
+      <span class="wish-icon">🌸</span>
+      <div class="wish-title">Luôn Hạnh Phúc</div>
+      <div class="wish-text">Chúc em luôn mỉm cười rạng rỡ, mọi ngày đều tràn đầy niềm vui và những điều tốt đẹp nhất.</div>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">💫</span>
+      <div class="wish-title">Thành Công Rực Rỡ</div>
+      <div class="wish-text">Mọi ước mơ của em đều trở thành hiện thực, con đường em chọn sẽ dẫn đến những điều kỳ diệu.</div>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🌹</span>
+      <div class="wish-title">Mãi Yêu Thương</div>
+      <div class="wish-text">Tình yêu của chúng ta sẽ lớn hơn mỗi ngày, như hoa hồng nở rộ trong nắng xuân ấm áp.</div>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">✨</span>
+      <div class="wish-title">Sức Khỏe Dồi Dào</div>
+      <div class="wish-text">Chúc em luôn khỏe mạnh, tươi trẻ và tràn đầy năng lượng để tận hưởng mọi khoảnh khắc.</div>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🎀</span>
+      <div class="wish-title">Xinh Đẹp Mãi Mãi</div>
+      <div class="wish-text">Em đẹp không chỉ ở ngoại hình mà còn ở tâm hồn — điều đó làm anh yêu em hơn mỗi ngày.</div>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🌙</span>
+      <div class="wish-title">Ngủ Ngon Giấc</div>
+      <div class="wish-text">Mỗi đêm em chìm vào giấc ngủ nhẹ nhàng với những giấc mơ đẹp nhất đang chờ đón em.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="section">
+  <p class="section-sub">✦ từ anh đến em ✦</p>
+  <h2 class="section-title" style="margin-bottom: 48px;">Thư Gửi Minh Thư Yêu Dấu</h2>
+  <div class="letter-wrap">
+    <p class="letter-text">
+      Minh Thư yêu dấu của anh,<br><br>
+      Hôm nay là một ngày thật đặc biệt — ngày em chào đời và mang đến cho thế giới này một điều kỳ diệu nhất: chính là em.<br><br>
+      Anh muốn em biết rằng, mỗi khoảnh khắc có em đều là một món quà mà anh trân trọng hơn bất cứ điều gì. Nụ cười của em, ánh mắt của em, tiếng cười của em — tất cả đều làm tim anh ấm áp theo một cách không thể diễn tả bằng lời.<br><br>
+      Chúc mừng sinh nhật em yêu. Hãy để hôm nay thật đặc biệt, thật rực rỡ — vì em xứng đáng với tất cả những điều tốt đẹp nhất trên đời này.<br><br>
+      Anh yêu em, mãi mãi và luôn luôn. 🌸
+    </p>
+    <div class="letter-sign">— Người luôn yêu em nhất trên đời ♥</div>
+  </div>
+</section>
+
+<!-- CAKE & FINAL -->
+<div class="cake-section">
+  <span class="cake-emoji">🎂</span>
+  <h2 class="final-msg">Sinh Nhật Vui Vẻ, Minh Thư!</h2>
+  <p class="final-sub">✦ tuổi mới, hạnh phúc mới, yêu thương mãi mãi ✦</p>
+  <button class="firework-btn" onclick="startFireworks()">🎆 Bắn Pháo Hoa Mừng Em!</button>
+</div>
+
+<script>
+// Stars
+const starsContainer = document.getElementById('stars');
+for(let i = 0; i < 140; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 3 + 0.6;
+  star.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    animation-duration:${Math.random()*5+2.5}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsContainer.appendChild(star);
+}
+
+// Petals
+const petalsContainer = document.getElementById('petals');
+const petalEmojis = ['🌸','🌺','🌷','🌹','💮','🏵️','💕'];
+for(let i = 0; i < 22; i++) {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  petal.style.cssText = `
+    left:${Math.random()*100}%;
+    font-size:${Math.random()*18+15}px;
+    animation-duration:${Math.random()*9+7}s;
+    animation-delay:${Math.random()*10}s;
+    opacity:${Math.random()*0.4+0.65};
+  `;
+  petalsContainer.appendChild(petal);
+}
+
+// Confetti
+const colors = ['#e8607a','#f9c6d0','#c770cf','#ffd700','#ff9898','#b8f0d0'];
+for(let i = 0; i < 35; i++) {
+  const c = document.createElement('div');
+  c.className = 'confetti-piece';
+  c.style.cssText = `
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*7+4}s;
+    animation-delay:${Math.random()*8}s;
+    transform:rotate(${Math.random()*360}deg);
+  `;
+  petalsContainer.appendChild(c);
+}
+
+// Fireworks
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let running = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x; this.y = y;
+    this.color = color;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 7 + 3;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed - 2;
+    this.alpha = 1;
+    this.radius = Math.random() * 3.5 + 1.2;
+    this.gravity = 0.13;
+    this.fade = Math.random() * 0.018 + 0.013;
+    this.trail = [];
+  }
+  update() {
+    this.trail.push({x: this.x, y: this.y, a: this.alpha});
+    if(this.trail.length > 6) this.trail.shift();
+    this.vy += this.gravity;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.alpha -= this.fade;
+  }
+  draw() {
+    for(let t = 0; t < this.trail.length; t++) {
+      ctx.globalAlpha = this.trail[t].a * 0.35 * (t/this.trail.length);
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.trail[t].x, this.trail[t].y, this.radius * 0.7, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function explode(x, y) {
+  const fw_colors = ['#ff6b8a','#ffd700','#ff9898','#c8f0ff','#ffb3e6','#b0ffb0','#ffffff','#e8607a','#f9c6d0'];
+  const count = 85 + Math.floor(Math.random()*45);
+  const color = fw_colors[Math.floor(Math.random()*fw_colors.length)];
+  for(let i = 0; i < count; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+function animateFireworks() {
+  if(!running) { ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+  ctx.fillStyle = 'rgba(26,10,15,0.16)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p => p.alpha > 0);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateFireworks);
+}
+
+let autoLaunch = null;
+function startFireworks() {
+  running = true;
+  particles = [];
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  animateFireworks();
+
+  let count = 0;
+  autoLaunch = setInterval(() => {
+    const x = Math.random() * canvas.width * 0.75 + canvas.width * 0.125;
+    const y = Math.random() * canvas.height * 0.45 + 80;
+    explode(x, y);
+    count++;
+    if(count > 28) {
+      clearInterval(autoLaunch);
+      setTimeout(() => { running = false; }, 2800);
+    }
+  }, 220);
+}
+
+// Click anywhere on canvas to launch fireworks
+canvas.addEventListener('click', (e) => {
+  if(!running) { running = true; animateFireworks(); }
+  explode(e.clientX, e.clientY);
+});
+
+console.log('%c✅ Trang web sinh nhật Minh Thư đã sẵn sàng! Style y chang mày đưa, chỉ thêm nhiều ảnh thật + hiệu ứng mượt hơn.', 'color:#e8607a; font-size:16px; font-weight:bold');
+</script>
+</body>
+</html>
